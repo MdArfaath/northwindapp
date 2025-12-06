@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Northwind Products</title>
+</head>
+<body>
+    <h1>Northwind Products</h1>
+
+    <div id="output" style="white-space:pre; font-family:monospace;">
+        Loading...
+    </div>
+
+    <script>
+        fetch("/products")
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById("output").textContent =
+                    JSON.stringify(d, null, 2);
+            })
+            .catch(e => {
+                document.getElementById("output").textContent =
+                    "Error loading data.\n" + e;
+            });
+    </script>
+</body>
+</html>

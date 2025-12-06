@@ -1,0 +1,6 @@
+applications:
+  - name: node-dest-app
+    memory: 256M
+    command: node server.js
+    services:
+      - destination-my
